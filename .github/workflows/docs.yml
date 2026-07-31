@@ -34,9 +34,6 @@ jobs:
       - name: Install dependencies
         run: composer install --no-progress --prefer-dist
 
-      - name: Install docsify-cli
-        run: npm install -g docsify-cli
-
       - name: Prepare site directory
         run: |
           mkdir -p _site
