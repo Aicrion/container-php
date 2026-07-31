@@ -1,0 +1,20 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Aicrion\Container\Console\InspectCommand;
+
+$bootstrap = getenv('AICRION_CONTAINER_BOOTSTRAP') ?: (__DIR__ . '/../container.bootstrap.php');
+
+if (!is_file($bootstrap)) {
+    fwrite(STDERR, "No container bootstrap file found at {$bootstrap}." . PHP_EOL);
+    fwrite(STDERR, "Set AICRION_CONTAINER_BOOTSTRAP or create container.bootstrap.php returning a Container instance." . PHP_EOL);
+    exit(1);
+}
+
+$container = require $bootstrap;
+
+exit((new InspectCommand($container))->run($argv));
